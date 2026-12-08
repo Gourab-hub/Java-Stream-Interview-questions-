@@ -2669,3 +2669,70 @@ public class EmployeeStreamDemo {
         highEarnersSorted.forEach(System.out::println);
     }
 }
+
+
+95. Interview PWC
+
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+class RoomBooking {
+
+    private boolean booked = false;
+
+    public synchronized void bookRoom(int userId) {
+
+        if (!booked) {
+            booked = true;
+
+            System.out.println(
+                "User " + userId + " successfully booked Room 1"
+            );
+
+        } else {
+            System.out.println(
+                "User " + userId + " failed. Room already booked"
+            );
+        }
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        RoomBooking room = new RoomBooking();
+
+        ExecutorService executor =
+                Executors.newFixedThreadPool(20);
+
+        for (int i = 1; i <= 20; i++) {
+
+            final int userId = i;
+
+            executor.submit(() -> room.bookRoom(userId));
+        }
+
+        executor.shutdown();
+    }
+}
+95. Why use volatile then
+One thread might update booked = true, but another thread might still read an outdated value because of CPU caching or compiler optimizations.
+
+This is called a visibility problem.
+
+class RoomBooking {
+
+    private volatile boolean booked = false;
+
+    public void bookRoom(int userId) {
+
+        if (!booked) {
+            booked = true;
+            System.out.println("User " + userId + " booked Room 1");
+        } else {
+            System.out.println("Room already booked");
+        }
+    }
+}
