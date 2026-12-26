@@ -2763,9 +2763,14 @@ public class Main {
            );
     }
 }
-97. 
 
+## 97. Toggle Light Bulbs
 
+**Problem:** Given a list of bulbs, return the bulbs that appear an odd number of times, sorted in descending order.
+
+**Java Solution:**
+
+```java
 import java.util.*;
 import java.util.stream.*;
 
@@ -2779,7 +2784,8 @@ class Solution {
                 .entrySet().stream()
                 .filter(entry -> entry.getValue() % 2 != 0)
                 .map(Map.Entry::getKey)
-                .sorted()
+                .sorted(Comparator.reverseOrder()) // Descending sort
                 .collect(Collectors.toList());
     }
 }
+```
