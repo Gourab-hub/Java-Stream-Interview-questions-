@@ -2763,3 +2763,23 @@ public class Main {
            );
     }
 }
+97. 
+
+
+import java.util.*;
+import java.util.stream.*;
+
+class Solution {
+    public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
+        return bulbs.stream()
+                .collect(Collectors.groupingBy(
+                        bulb -> bulb,
+                        Collectors.counting()
+                ))
+                .entrySet().stream()
+                .filter(entry -> entry.getValue() % 2 != 0)
+                .map(Map.Entry::getKey)
+                .sorted()
+                .collect(Collectors.toList());
+    }
+}
