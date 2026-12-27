@@ -2819,8 +2819,8 @@ class Solution {
 3. `findFirst()` retrieves the first element.
 4. `get()` returns the String result.
 
-99.
-# Group Anagrams Using Java 8 Stream API
+
+# 99. Group Anagrams Using Java 8 Stream API
 
 ## Java Code
 
