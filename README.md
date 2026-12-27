@@ -2818,3 +2818,37 @@ class Solution {
 2. `mapToObj()` converts the integer into a String.
 3. `findFirst()` retrieves the first element.
 4. `get()` returns the String result.
+
+99.
+# Group Anagrams Using Java 8 Stream API
+
+## Java Code
+
+```java
+import java.util.*;
+import java.util.stream.*;
+
+public class Main {
+    public static void main(String[] args) {
+
+        List<String> words = Arrays.asList(
+            "cat", "tea", "tan", "ate", "nat", "bat"
+        );
+
+        Map<String, List<String>> groups = words.stream()
+            .collect(Collectors.groupingBy(word -> {
+                char[] chars = word.toCharArray();
+                Arrays.sort(chars);
+                return new String(chars);
+            }));
+
+        System.out.println(groups.values());
+    }
+}
+```
+
+## Output
+
+```text
+[[bat], [cat], [tea, ate], [tan, nat]]
+```
