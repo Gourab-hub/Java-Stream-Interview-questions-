@@ -2789,3 +2789,32 @@ class Solution {
     }
 }
 ```
+# 98. LeetCode 3894 - Traffic Signal Color
+
+## Java Stream Solution
+
+```java
+import java.util.stream.IntStream;
+
+class Solution {
+    public String trafficSignal(int timer) {
+
+        return IntStream.of(timer)
+                .mapToObj(t -> {
+                    if (t == 0) return "Green";
+                    if (t == 30) return "Orange";
+                    if (t > 30 && t <= 90) return "Red";
+                    return "Invalid";
+                })
+                .findFirst()
+                .get();
+    }
+}
+```
+
+## How It Works
+
+1. `IntStream.of(timer)` creates a stream containing one integer.
+2. `mapToObj()` converts the integer into a String.
+3. `findFirst()` retrieves the first element.
+4. `get()` returns the String result.
