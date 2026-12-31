@@ -2852,3 +2852,35 @@ public class Main {
 ```text
 [[bat], [cat], [tea, ate], [tan, nat]]
 ```
+
+# 100. Find Center of Star Graph
+
+## Java Code
+
+import java.util.*;
+import java.util.stream.*;
+
+class Solution {
+    public int findCenter(int[][] edges) {
+
+        Map<Integer, Long> degree = Arrays.stream(edges)
+                .flatMapToInt(edge -> IntStream.of(edge))
+                .boxed()
+                .collect(Collectors.groupingBy(
+                        node -> node,
+                        Collectors.counting()
+                ));
+
+        return degree.entrySet().stream()
+                .filter(entry -> entry.getValue() == edges.length)
+                .map(Map.Entry::getKey)
+                .findFirst()
+                .orElse(-1);
+    }
+}
+
+## Input
+edges = [[1,2],[2,3],[4,2]]
+
+## Output
+2
